@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/kids-media/franco-y-barbara.webp",
+        url: "/kids-media/equipo-carrusel.webp",
         alt: "Franco y Bárbara, equipo de Rehabilítame Kids",
       },
     ],
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Estimulación temprana en Iquique | Rehabilítame Kids",
     description:
       "Estimulación temprana de 0 a 3 años, kinesiología y fonoaudiología infantil en Iquique. Consulta por una primera evaluación o atención a domicilio.",
-    images: ["/kids-media/franco-y-barbara.webp"],
+    images: ["/kids-media/equipo-carrusel.webp"],
   },
 };
 
@@ -81,23 +81,25 @@ export default function KidsHomePage() {
 .kids-page .kids .mobile-book{display:none}
 .kids-page .kids .social-inline{display:inline-flex;align-items:center;gap:.45rem;margin-top:.85rem;min-height:40px;font-size:.94rem;font-weight:800}
 .kids-page .kids .social-inline .ki,.kids-page .kids .social-copy .eyebrow .ki{width:18px;height:18px}
-.kids-page .kids .scene.team-scene{width:100%;aspect-ratio:1.35}
-.kids-page .kids .team-scene .hero-img,.kids-page .kids .team-scene .photo-back{border-radius:clamp(20px,4vw,45px)}
-.kids-page .kids .team-scene .hero-img{object-position:center 40%}
-.kids-page .kids .team-scene .photo-back{transform:rotate(3deg) translate(1%,1%)}
-.kids-page .kids .team-scene .photo-note{max-width:calc(100% - 22px);right:11px;font-size:.88rem;bottom:12px}
-.kids-page .kids .team-scene .sun{right:0;top:-12%;font-size:clamp(48px,7vw,90px)}
-.kids-page .kids .team-scene .rainbow{display:none}
 .kids-page .kids .booking-grid .booking-meta{font-weight:850;color:#185c4c;font-size:.93rem;margin-top:auto}
 .kids-page .kids .booking-grid .booking-meta + .btn{margin-top:0}
 .kids-page .kids .social-panel{display:grid;gap:clamp(16px,3vw,40px);align-items:center;border:1px solid #d8dfd5;border-radius:28px;background:#f4f7ef;padding:clamp(18px,4vw,44px)}
-.kids-page .kids .social-panel img{display:block;width:100%;height:auto;aspect-ratio:760/470;object-fit:cover;border-radius:19px}
 .kids-page .kids .social-copy h2{margin:.45rem 0 .6rem}
 .kids-page .kids .social-copy>p:not(.eyebrow){max-width:54ch}
-.kids-page .kids .social-topics{display:flex;gap:7px;flex-wrap:wrap;margin:.85rem 0 1rem}
-.kids-page .kids .social-topics span{border-radius:20px;background:#e2ebdd;padding:.26rem .65rem;font-size:.84rem;font-weight:800}
-.kids-page .kids .social-topics span:nth-child(2){background:#f6eaca}
-.kids-page .kids .social-topics span:nth-child(3){background:#e9e5f1}
+.kids-page .kids .team-feature{margin:0;min-width:0;padding:clamp(10px,2vw,18px);background:#dce8dc;border:1px solid #c7d7ca;border-radius:clamp(20px,3vw,35px);box-shadow:0 12px 32px #24473c14}
+.kids-page .kids .team-feature img{width:100%;height:auto;display:block;border-radius:clamp(12px,2vw,24px);aspect-ratio:936/643;object-fit:cover}
+.kids-page .kids .team-feature figcaption{display:grid;gap:.18rem;padding:clamp(12px,2vw,23px) .45rem .4rem;color:#164538;line-height:1.32}
+.kids-page .kids .team-feature figcaption span{font-size:.92rem;font-weight:750}
+.kids-page .kids .team-feature figcaption span:first-child{font-size:.73rem;text-transform:uppercase;letter-spacing:.09em}
+.kids-page .kids .team-feature figcaption strong{font-size:clamp(1.65rem,4vw,2.8rem);letter-spacing:-.035em;line-height:1.1}
+.kids-page .kids .social-copy .btn{margin-top:.9rem;max-width:100%;white-space:normal}
+.kids-page .kids .social-ideas{list-style:none;display:grid;gap:8px;padding:0;margin:0;min-width:0}
+.kids-page .kids .social-ideas li{background:#e8efe5;border:1px solid #d8e4d7;border-radius:16px;padding:.7rem .75rem;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.65rem;align-items:start}
+.kids-page .kids .social-ideas li:nth-child(2){background:#f6edda;border-color:#eee1c3}
+.kids-page .kids .social-ideas li:nth-child(3){background:#eeeaf4;border-color:#e3dcec}
+.kids-page .kids .social-ideas li>span{display:grid;place-items:center;border-radius:50%;width:2rem;aspect-ratio:1;background:#1f5d4d;color:#fff;font-size:.75rem;font-weight:900}
+.kids-page .kids .social-ideas h3{font-size:1rem;line-height:1.25;text-wrap:initial;color:#204638}
+.kids-page .kids .social-ideas p{font-size:.9rem;line-height:1.38;margin-top:.14rem}
 @media(min-width:760px){.kids-page .kids .social-panel{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}}
 @media(min-width:900px){.kids-page .kids .wide{gap:clamp(12px,1.65vw,26px)}}
 @media(min-width:720px){.kids-page .kids .booking-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
@@ -251,38 +253,20 @@ export default function KidsHomePage() {
                 </div>
                 <a className="social-inline" href={instagramUrl}><InstagramIcon /> @rehabilitamekids</a>
               </div>
-              <div className="scene team-scene">
-                <div className="photo-back"></div>
+              <figure className="team-feature">
                 <img
-                  className="hero-img"
-                  src="/kids-media/franco-y-barbara.webp"
-                  width="930"
-                  height="801"
+                  src="/kids-media/equipo-carrusel.webp"
+                  width="936"
+                  height="643"
                   alt="Franco y Bárbara, equipo de Rehabilítame Kids"
                   fetchPriority="high"
                 />
-                <span className="sun" aria-hidden="true">
-                  ✳
-                </span>
-                <div className="rainbow" aria-hidden="true">
-                  <b></b>
-                </div>
-                <div className="photo-note">
-                  <svg
-                    className="ki"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20.2 5.8a5 5 0 0 0-7.1 0L12 7l-1.2-1.2a5 5 0 0 0-7 7L12 21l8.2-8.2a5 5 0 0 0 0-7Z"></path>
-                  </svg>{" "}
-                  Franco y Bárbara · Equipo Kids
-                </div>
-              </div>
+                <figcaption>
+                  <span>Conoce al equipo</span>
+                  <strong>Franco y Bárbara</strong>
+                  <span>Kinesiología y fonoaudiología infantil</span>
+                </figcaption>
+              </figure>
             </div>
           </section>
           <section className="booking section wrap" id="agendar" aria-labelledby="agendar-titulo">
@@ -601,13 +585,14 @@ export default function KidsHomePage() {
               <div className="social-copy">
                 <p className="eyebrow"><InstagramIcon /> Rehabilítame Kids en Instagram</p>
                 <h2 id="instagram-titulo">Ideas de juego para seguir en casa</h2>
-                <p>Compartimos actividades simples, dudas frecuentes y ejemplos para acompañar el movimiento y la comunicación de tu peque.</p>
-                <div className="social-topics" aria-label="Temas que compartimos">
-                  <span>Movimiento</span><span>Comunicación</span><span>Juego</span>
-                </div>
+                <p>No necesitas juguetes nuevos para jugar juntos. En Instagram compartimos ideas sencillas para sumar movimiento y conversación a lo que ya hacen en casa.</p>
                 <a className="btn primary" href={instagramUrl}><InstagramIcon /> Ver @rehabilitamekids</a>
               </div>
-              <img src="/kids-media/rincon-de-juego.webp" width="760" height="470" loading="lazy" decoding="async" alt="Alfombra de colores y texturas para jugar" />
+              <ul className="social-ideas" aria-label="Ideas de juego">
+                <li><span aria-hidden="true">01</span><div><h3>Movimiento</h3><p>Pon su juguete favorito cerca y deja que explore cómo alcanzarlo.</p></div></li>
+                <li><span aria-hidden="true">02</span><div><h3>Comunicación</h3><p>Haz rodar un autito, di «brrrum» y espera a ver cómo responde.</p></div></li>
+                <li><span aria-hidden="true">03</span><div><h3>Juego en casa</h3><p>Jueguen a esconder un juguete bajo un paño y encontrarlo juntos.</p></div></li>
+              </ul>
             </div>
           </section>
           <section className="faq" id="preguntas">
