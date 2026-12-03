@@ -644,3 +644,80 @@
     padding-top: 20px;
   }
 }
+
+.kids-page .kids .family-videos-intro {
+  margin-top: .65rem;
+  max-width: 56ch;
+}
+
+.kids-page .kids .family-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: clamp(14px, 3vw, 24px);
+  align-items: start;
+  margin-top: clamp(20px, 3vw, 30px);
+}
+
+.kids-page .kids .family-video {
+  display: grid;
+  gap: .65rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fffefa;
+  padding: clamp(14px, 2.5vw, 24px);
+}
+
+.kids-page .kids .family-video :is(h3, p) {
+  margin: 0;
+}
+
+.kids-page .kids .family-video h3 {
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+}
+
+.kids-page .kids .family-video .family-video-duration {
+  color: #49605a;
+  font-size: .875rem;
+}
+
+.kids-page .kids .family-video video {
+  display: block;
+  width: 100%;
+  height: clamp(16rem, 32vw, 22rem);
+  object-fit: contain;
+  background: #ece5d5;
+  border-radius: 15px;
+}
+
+.kids-page .kids .family-video details {
+  border-top: 1px solid var(--line);
+}
+
+.kids-page .kids .family-video summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+  color: #176451;
+  font-weight: 750;
+}
+
+.kids-page .kids .family-video summary::after {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  flex-shrink: 0;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+}
+
+.kids-page .kids .family-video details[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.kids-page .kids .family-video details p + p {
+  margin-top: .65rem;
+}

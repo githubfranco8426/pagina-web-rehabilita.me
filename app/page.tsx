@@ -39,6 +39,32 @@ export const metadata: Metadata = {
 
 const instagramUrl = "https://www.instagram.com/rehabilitamekids/";
 
+const familyVideos = [
+  {
+    slug: "crecer-en-movimiento",
+    title: "Crecer en movimiento",
+    duration: "39 segundos",
+    takeaway: "Rueden una pelota entre ustedes y dale tiempo para intentar devolverla.",
+    transcript: [
+      "¿Qué es el desarrollo psicomotor? Es aprender a controlar el cuerpo para explorar y jugar.",
+      "Caminar, correr y patear una pelota ponen en juego el equilibrio y la coordinación. Al tomar un crayón o apilar bloques, practican movimientos más precisos.",
+      "Ofrécele un espacio seguro para moverse. Hagan rodar una pelota y dale tiempo para intentar.",
+      "Si tienes dudas o perdió una habilidad que ya tenía, consulta con su equipo de salud.",
+    ],
+  },
+  {
+    slug: "mira-su-mano",
+    title: "Mira su mano",
+    duration: "19 segundos",
+    takeaway: "Cuando apilen bloques, fíjate en cómo se abre su mano al apoyar cada bloque.",
+    transcript: [
+      "¿En qué momento suelta el bloque? Volvamos al momento de poner el bloque.",
+      "Primero, lo agarra con los dedos. Después, lo acomoda sobre la torre. Cuando el bloque se apoya, abre la mano.",
+      "La próxima vez que jueguen, fíjate en cómo lo suelta.",
+    ],
+  },
+];
+
 function InstagramIcon() {
   return (
     <svg className="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
@@ -151,7 +177,7 @@ export default function KidsHomePage() {
               <a href="#primera-sesion">Primera sesión</a>
               <a href="#equipo">Equipo</a>
               <a href="#preguntas">Preguntas</a>
-              <a href="#instagram" className="social-nav">Instagram</a>
+              <a href="#videos" className="social-nav">Videos</a>
               <a className="adults-link" href="/adultos">Adultos</a>
             </nav>
             <a
@@ -193,7 +219,7 @@ export default function KidsHomePage() {
                 <a href="#primera-sesion">Primera sesión</a>
                 <a href="#equipo">Equipo</a>
                 <a href="#preguntas">Preguntas</a>
-                <a href="#instagram" className="social-nav">Instagram</a>
+                <a href="#videos" className="social-nav">Videos</a>
                 <a className="adults-link" href="/adultos">Adultos</a>
               </nav>
             </details>
@@ -607,6 +633,41 @@ export default function KidsHomePage() {
             <p>
               <strong>Camila S.</strong> · Madre
             </p>
+          </section>
+          <section className="section wrap" id="videos" aria-labelledby="videos-titulo">
+            <h2 id="videos-titulo">Videos para jugar en casa</h2>
+            <p className="family-videos-intro">
+              Mira cómo se mueve tu peque y prueba una idea en su próximo juego.
+            </p>
+            <div className="family-videos">
+              {familyVideos.map((video) => {
+                const media = `/kids-media/videos/${video.slug}`;
+
+                return (
+                  <article className="family-video" key={video.slug}>
+                    <h3 id={`video-${video.slug}`}>{video.title}</h3>
+                    <p className="family-video-duration">{video.duration}</p>
+                    <video
+                      aria-labelledby={`video-${video.slug}`}
+                      controls
+                      playsInline
+                      preload="none"
+                      poster={`${media}.webp`}
+                      width={720}
+                      height={1280}
+                    >
+                      <source src={`${media}.mp4`} type="video/mp4" />
+                      <a href={`${media}.mp4`}>Descargar {video.title}</a>
+                    </video>
+                    <p>{video.takeaway}</p>
+                    <details>
+                      <summary>Leer la transcripción</summary>
+                      {video.transcript.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    </details>
+                  </article>
+                );
+              })}
+            </div>
           </section>
           <section className="section wrap" id="instagram" aria-labelledby="instagram-titulo">
             <div className="social-panel">
