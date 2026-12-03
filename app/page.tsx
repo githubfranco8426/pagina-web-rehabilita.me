@@ -75,7 +75,16 @@ export default function KidsHomePage() {
     <div className="kids-page">
       <link rel="stylesheet" href="/kids-media/home.css" />
       <style>{`.kids-page .kids .booking{scroll-margin-top:1.2rem;padding-bottom:clamp(28px,3vw,50px)}
-.kids-page .kids .booking-intro{margin-top:.8rem;max-width:64ch}
+.kids-page .kids .booking-intro{margin-top:.95rem;max-width:64ch}
+.kids-page .kids .launch-offer{isolation:isolate;position:relative;overflow:hidden;display:grid;gap:18px;align-items:center;margin:1.2rem 0 1.4rem;padding:clamp(20px,4vw,42px);border-radius:26px;color:#fff9ed;background:linear-gradient(118deg,#164c42,#216655);border:1px solid #326a5e}
+.kids-page .kids .launch-offer:after{content:"";position:absolute;z-index:-1;pointer-events:none;right:-46px;top:-132px;width:270px;height:270px;border:1px solid #ffffff29;border-radius:50%;box-shadow:0 0 0 28px #ffffff10,0 0 0 60px #ffffff08}
+.kids-page .kids .launch-offer .launch-badge{margin:0 0 .7rem;display:inline-block;width:max-content;max-width:100%;padding:.4rem .72rem;border-radius:99px;background:#edf3db;color:#1a493e;font-size:.75rem;font-weight:800;letter-spacing:.055em;text-transform:uppercase}
+.kids-page .kids .launch-offer .launch-title{margin:0;color:#fff9ed;font-size:clamp(1.36rem,3.5vw,2.25rem);line-height:1.12}
+.kids-page .kids .launch-offer .launch-description{margin:.65rem 0 0;max-width:47ch;color:#eef5e9}
+.kids-page .kids .launch-price{margin:0;display:flex;flex-flow:row wrap;align-items:baseline;gap:.28rem .7rem}
+.kids-page .kids .launch-price strong{display:inline-block;letter-spacing:-.045em;font-size:clamp(2.9rem,8vw,5.2rem);line-height:.95;color:#fffbe8}
+.kids-page .kids .launch-price span{color:#eef5e9;font-weight:750;white-space:nowrap}
+@media(min-width:720px){.kids-page .kids .launch-offer{grid-template-columns:minmax(0,1fr) auto;gap:34px}.kids-page .kids .launch-price{display:grid;justify-items:end;gap:.42rem}}
 .kids-page .kids .booking-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
 .kids-page .kids .booking-grid .card{display:flex;flex-direction:column;align-items:flex-start;padding:1.15rem;gap:.65rem;border:1px solid var(--line);border-radius:22px}
 .kids-page .kids .booking-grid .card p{margin:0 0 .35rem}
@@ -283,18 +292,26 @@ export default function KidsHomePage() {
           <section className="booking section wrap" id="agendar" aria-labelledby="agendar-titulo">
             <p className="eyebrow">Primera evaluación</p>
             <h2 id="agendar-titulo">¿Qué te gustaría consultar?</h2>
-            <p className="booking-intro">Elige una evaluación para ver los horarios y valores vigentes. Si no sabes qué atención corresponde, te orientamos por WhatsApp.</p>
+            <div className="launch-offer" aria-label="Valor de lanzamiento de Rehabilítame Kids">
+              <div>
+                <p className="launch-badge">Valor de lanzamiento</p>
+                <h3 className="launch-title">Evaluaciones y sesiones infantiles</h3>
+                <p className="launch-description">Kinesiología y fonoaudiología en nuestra consulta de Iquique.</p>
+              </div>
+              <p className="launch-price"><strong>$30.000</strong><span>por atención</span></p>
+            </div>
+            <p className="booking-intro">Elige una evaluación para ver los horarios. Para coordinar sesiones de seguimiento o si no sabes por dónde empezar, escríbenos por WhatsApp.</p>
             <div className="booking-grid">
               <article className="card tone-0">
                 <h3>Evaluación kinésica infantil</h3>
                 <p>Para dudas sobre cómo tu hijo se mueve y explora. Incluye informe.</p>
-                <p className="booking-meta">30 min · $35.000 en agenda</p>
-                <a className="btn outline" href="https://app-centro-rehabilitame.vercel.app/reservar/0d13e499-27be-49b5-8786-237592a433a7">Horarios de kinesiología</a>
+                <p className="booking-meta">30 min · $30.000</p>
+                <a className="btn outline" href="https://app-centro-rehabilitame.vercel.app/reservar/a1fb313e-8d87-4757-b686-744755e67b50">Horarios de kinesiología</a>
               </article>
               <article className="card tone-2">
                 <h3>Evaluación fonoaudiológica infantil</h3>
                 <p>Para dudas sobre sus gestos, lenguaje o habla.</p>
-                <p className="booking-meta">30 min · $45.000 en agenda</p>
+                <p className="booking-meta">30 min · $30.000</p>
                 <a className="btn outline" href="https://app-centro-rehabilitame.vercel.app/reservar/92d37056-16d5-4ca1-925e-b8c795e1be23">Horarios de fonoaudiología</a>
               </article>
               <article className="card booking-help">
@@ -644,11 +661,9 @@ export default function KidsHomePage() {
                     ¿La evaluación y el seguimiento tienen el mismo valor?
                   </summary>
                   <p>
-                    La agenda en consulta distingue la evaluación infantil de
-                    fonoaudiología ($45.000) de la sesión de tratamiento
-                    ($30.000). La evaluación kinésica con informe figura a
-                    $35.000. Revisa el valor vigente al elegir la prestación o
-                    consulta el valor a domicilio.
+                    Sí. Durante el lanzamiento, las evaluaciones y sesiones de
+                    kinesiología y fonoaudiología infantil en consulta cuestan
+                    $30.000 por atención. La atención a domicilio se cotiza por separado.
                   </p>
                 </details>
                 <details>
