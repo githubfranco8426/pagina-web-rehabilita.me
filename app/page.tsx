@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/kids-media/hero.webp",
-        alt: "Una madre y su bebé juegan con piezas de madera en el suelo",
+        url: "/kids-media/franco-y-barbara.webp",
+        alt: "Franco y Bárbara, equipo de Rehabilítame Kids",
       },
     ],
   },
@@ -30,9 +30,21 @@ export const metadata: Metadata = {
     title: "Estimulación temprana en Iquique | Rehabilítame Kids",
     description:
       "Estimulación temprana de 0 a 3 años, kinesiología y fonoaudiología infantil en Iquique. Consulta por una primera evaluación o atención a domicilio.",
-    images: ["/kids-media/hero.webp"],
+    images: ["/kids-media/franco-y-barbara.webp"],
   },
 };
+
+const instagramUrl = "https://www.instagram.com/rehabilitamekids/";
+
+function InstagramIcon() {
+  return (
+    <svg className="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.75" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -41,6 +53,7 @@ const structuredData = {
   name: "Rehabilítame Kids",
   url: "https://rehabilitame.cl/",
   telephone: "+56937381137",
+  sameAs: [instagramUrl],
   areaServed: ["Iquique", "Alto Hospicio"],
   description:
     "Estimulación temprana de 0 a 3 años, kinesiología y fonoaudiología infantil en Iquique. Consulta por una primera evaluación o atención a domicilio.",
@@ -66,6 +79,27 @@ export default function KidsHomePage() {
 .kids-page .kids .booking-note{font-size:.95rem;margin-top:1rem;color:#49605a}
 .kids-page .kids .wide .adults-link,.kids-page .kids .mobile-nav .adults-link{font-weight:850;color:#176451}
 .kids-page .kids .mobile-book{display:none}
+.kids-page .kids .social-inline{display:inline-flex;align-items:center;gap:.45rem;margin-top:.85rem;min-height:40px;font-size:.94rem;font-weight:800}
+.kids-page .kids .social-inline .ki,.kids-page .kids .social-copy .eyebrow .ki{width:18px;height:18px}
+.kids-page .kids .scene.team-scene{width:100%;aspect-ratio:1.35}
+.kids-page .kids .team-scene .hero-img,.kids-page .kids .team-scene .photo-back{border-radius:clamp(20px,4vw,45px)}
+.kids-page .kids .team-scene .hero-img{object-position:center 40%}
+.kids-page .kids .team-scene .photo-back{transform:rotate(3deg) translate(1%,1%)}
+.kids-page .kids .team-scene .photo-note{max-width:calc(100% - 22px);right:11px;font-size:.88rem;bottom:12px}
+.kids-page .kids .team-scene .sun{right:0;top:-12%;font-size:clamp(48px,7vw,90px)}
+.kids-page .kids .team-scene .rainbow{display:none}
+.kids-page .kids .booking-grid .booking-meta{font-weight:850;color:#185c4c;font-size:.93rem;margin-top:auto}
+.kids-page .kids .booking-grid .booking-meta + .btn{margin-top:0}
+.kids-page .kids .social-panel{display:grid;gap:clamp(16px,3vw,40px);align-items:center;border:1px solid #d8dfd5;border-radius:28px;background:#f4f7ef;padding:clamp(18px,4vw,44px)}
+.kids-page .kids .social-panel img{display:block;width:100%;height:auto;aspect-ratio:760/470;object-fit:cover;border-radius:19px}
+.kids-page .kids .social-copy h2{margin:.45rem 0 .6rem}
+.kids-page .kids .social-copy>p:not(.eyebrow){max-width:54ch}
+.kids-page .kids .social-topics{display:flex;gap:7px;flex-wrap:wrap;margin:.85rem 0 1rem}
+.kids-page .kids .social-topics span{border-radius:20px;background:#e2ebdd;padding:.26rem .65rem;font-size:.84rem;font-weight:800}
+.kids-page .kids .social-topics span:nth-child(2){background:#f6eaca}
+.kids-page .kids .social-topics span:nth-child(3){background:#e9e5f1}
+@media(min-width:760px){.kids-page .kids .social-panel{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}}
+@media(min-width:900px){.kids-page .kids .wide{gap:clamp(12px,1.65vw,26px)}}
 @media(min-width:720px){.kids-page .kids .booking-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media(max-width:719px){
  .kids-page .kids .mobile-book{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;position:fixed;inset:auto 0 0;z-index:6;background:#fffefa;border-top:1px solid #d8dfd5;padding:.5rem 4.5% calc(.5rem + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px #133c3412}
@@ -98,6 +132,7 @@ export default function KidsHomePage() {
               <a href="#primera-sesion">Primera sesión</a>
               <a href="#equipo">Equipo</a>
               <a href="#preguntas">Preguntas</a>
+              <a href="#instagram" className="social-nav">Instagram</a>
               <a className="adults-link" href="/adultos">Adultos</a>
             </nav>
             <a
@@ -139,7 +174,8 @@ export default function KidsHomePage() {
                 <a href="#primera-sesion">Primera sesión</a>
                 <a href="#equipo">Equipo</a>
                 <a href="#preguntas">Preguntas</a>
-              <a className="adults-link" href="/adultos">Adultos</a>
+                <a href="#instagram" className="social-nav">Instagram</a>
+                <a className="adults-link" href="/adultos">Adultos</a>
               </nav>
             </details>
           </div>
@@ -213,15 +249,16 @@ export default function KidsHomePage() {
                     Consultar por WhatsApp
                   </a>
                 </div>
+                <a className="social-inline" href={instagramUrl}><InstagramIcon /> @rehabilitamekids</a>
               </div>
-              <div className="scene">
+              <div className="scene team-scene">
                 <div className="photo-back"></div>
                 <img
                   className="hero-img"
-                  src="/kids-media/hero.webp"
-                  width="1280"
-                  height="854"
-                  alt="Una madre y su bebé juegan con piezas de madera en el suelo"
+                  src="/kids-media/franco-y-barbara.webp"
+                  width="930"
+                  height="801"
+                  alt="Franco y Bárbara, equipo de Rehabilítame Kids"
                   fetchPriority="high"
                 />
                 <span className="sun" aria-hidden="true">
@@ -243,7 +280,7 @@ export default function KidsHomePage() {
                   >
                     <path d="M20.2 5.8a5 5 0 0 0-7.1 0L12 7l-1.2-1.2a5 5 0 0 0-7 7L12 21l8.2-8.2a5 5 0 0 0 0-7Z"></path>
                   </svg>{" "}
-                  Atención en consulta y a domicilio
+                  Franco y Bárbara · Equipo Kids
                 </div>
               </div>
             </div>
@@ -254,17 +291,19 @@ export default function KidsHomePage() {
             <p className="booking-intro">Elige una evaluación para ver los horarios y valores vigentes. Si no sabes qué atención corresponde, te orientamos por WhatsApp.</p>
             <div className="booking-grid">
               <article className="card tone-0">
-                <h3>Movimiento</h3>
-                <p>Para dudas sobre cómo tu hijo se mueve y explora.</p>
+                <h3>Evaluación kinésica infantil</h3>
+                <p>Para dudas sobre cómo tu hijo se mueve y explora. Incluye informe.</p>
+                <p className="booking-meta">30 min · $35.000 en agenda</p>
                 <a className="btn outline" href="https://app-centro-rehabilitame.vercel.app/reservar/0d13e499-27be-49b5-8786-237592a433a7">Horarios de kinesiología</a>
               </article>
               <article className="card tone-2">
-                <h3>Comunicación</h3>
+                <h3>Evaluación fonoaudiológica infantil</h3>
                 <p>Para dudas sobre sus gestos, lenguaje o habla.</p>
+                <p className="booking-meta">30 min · $45.000 en agenda</p>
                 <a className="btn outline" href="https://app-centro-rehabilitame.vercel.app/reservar/92d37056-16d5-4ca1-925e-b8c795e1be23">Horarios de fonoaudiología</a>
               </article>
               <article className="card booking-help">
-                <h3>No sé por dónde partir</h3>
+                <h3>Necesito orientación para elegir</h3>
                 <p>Pregúntanos por la primera visita, atención a domicilio o kinesiología respiratoria infantil.</p>
                 <a className="btn primary" href="https://wa.me/56937381137?text=Hola%2C%20quisiera%20orientaci%C3%B3n%20sobre%20una%20primera%20evaluaci%C3%B3n%20infantil.">Consultar por WhatsApp</a>
               </article>
@@ -557,6 +596,20 @@ export default function KidsHomePage() {
               <strong>Camila S.</strong> · Madre
             </p>
           </section>
+          <section className="section wrap" id="instagram" aria-labelledby="instagram-titulo">
+            <div className="social-panel">
+              <div className="social-copy">
+                <p className="eyebrow"><InstagramIcon /> Rehabilítame Kids en Instagram</p>
+                <h2 id="instagram-titulo">Ideas de juego para seguir en casa</h2>
+                <p>Compartimos actividades simples, dudas frecuentes y ejemplos para acompañar el movimiento y la comunicación de tu peque.</p>
+                <div className="social-topics" aria-label="Temas que compartimos">
+                  <span>Movimiento</span><span>Comunicación</span><span>Juego</span>
+                </div>
+                <a className="btn primary" href={instagramUrl}><InstagramIcon /> Ver @rehabilitamekids</a>
+              </div>
+              <img src="/kids-media/rincon-de-juego.webp" width="760" height="470" loading="lazy" decoding="async" alt="Alfombra de colores y texturas para jugar" />
+            </div>
+          </section>
           <section className="faq" id="preguntas">
             <div className="wrap two">
               <div>
@@ -637,8 +690,8 @@ export default function KidsHomePage() {
             </a>
             <div>
               <a href="https://rehabilitame.cl/adultos">Atención de adultos</a>
-              <a href="https://www.instagram.com/rehabilitamekids/">
-                Instagram
+              <a href={instagramUrl}>
+                Instagram Kids
               </a>
               <a href="https://rehabilitame.cl/politica-de-privacidad">
                 Privacidad
@@ -654,3 +707,4 @@ export default function KidsHomePage() {
     </div>
   );
 }
+
