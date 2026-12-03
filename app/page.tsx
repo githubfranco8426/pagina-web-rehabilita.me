@@ -8,7 +8,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: "/kids-media/logo.webp",
+    icon: [{ url: "/kids-media/icono-kids.png", type: "image/png", sizes: "192x192" }],
+    apple: [{ url: "/kids-media/icono-kids.png", sizes: "192x192" }],
   },
   openGraph: {
     title: "Estimulación temprana en Iquique | Rehabilítame Kids",
@@ -20,8 +21,10 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/kids-media/equipo-carrusel.webp",
-        alt: "Franco y Bárbara, equipo de Rehabilítame Kids",
+        url: "/kids-media/portada-social-kids.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Rehabilítame Kids: estimulación temprana en Iquique con Franco y Bárbara",
       },
     ],
   },
@@ -30,7 +33,7 @@ export const metadata: Metadata = {
     title: "Estimulación temprana en Iquique | Rehabilítame Kids",
     description:
       "Estimulación temprana de 0 a 3 años, kinesiología y fonoaudiología infantil en Iquique. Consulta por una primera evaluación o atención a domicilio.",
-    images: ["/kids-media/equipo-carrusel.webp"],
+    images: ["/kids-media/portada-social-kids.jpg"],
   },
 };
 
@@ -54,6 +57,8 @@ const structuredData = {
   url: "https://rehabilitame.cl/",
   telephone: "+56937381137",
   sameAs: [instagramUrl],
+  logo: "https://rehabilitame.cl/kids-media/icono-kids.png",
+  image: "https://rehabilitame.cl/kids-media/portada-social-kids.jpg",
   areaServed: ["Iquique", "Alto Hospicio"],
   description:
     "Estimulación temprana de 0 a 3 años, kinesiología y fonoaudiología infantil en Iquique. Consulta por una primera evaluación o atención a domicilio.",
@@ -86,12 +91,15 @@ export default function KidsHomePage() {
 .kids-page .kids .social-panel{display:grid;gap:clamp(16px,3vw,40px);align-items:center;border:1px solid #d8dfd5;border-radius:28px;background:#f4f7ef;padding:clamp(18px,4vw,44px)}
 .kids-page .kids .social-copy h2{margin:.45rem 0 .6rem}
 .kids-page .kids .social-copy>p:not(.eyebrow){max-width:54ch}
-.kids-page .kids .team-feature{margin:0;min-width:0;padding:clamp(10px,2vw,18px);background:#dce8dc;border:1px solid #c7d7ca;border-radius:clamp(20px,3vw,35px);box-shadow:0 12px 32px #24473c14}
-.kids-page .kids .team-feature img{width:100%;height:auto;display:block;border-radius:clamp(12px,2vw,24px);aspect-ratio:936/643;object-fit:cover}
-.kids-page .kids .team-feature figcaption{display:grid;gap:.18rem;padding:clamp(12px,2vw,23px) .45rem .4rem;color:#164538;line-height:1.32}
-.kids-page .kids .team-feature figcaption span{font-size:.92rem;font-weight:750}
-.kids-page .kids .team-feature figcaption span:first-child{font-size:.73rem;text-transform:uppercase;letter-spacing:.09em}
-.kids-page .kids .team-feature figcaption strong{font-size:clamp(1.65rem,4vw,2.8rem);letter-spacing:-.035em;line-height:1.1}
+.kids-page .kids .bar .logo,.kids-page .kids .foot .logo{width:clamp(168px,21vw,247px)}
+.kids-page .kids .team-feature{margin:0;min-width:0;padding:clamp(8px,1vw,12px);background:#fffefa;border:1px solid #d6e0d4;border-radius:clamp(19px,3vw,31px);box-shadow:0 14px 34px #24473c1a}
+.kids-page .kids .team-feature>img{width:100%;height:auto;display:block;border-radius:clamp(13px,2vw,22px);aspect-ratio:1.31;object-fit:cover;object-position:center 36%}
+.kids-page .kids .team-feature figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(9px,1.8vw,19px);padding:clamp(11px,1.6vw,17px) .35rem .3rem;color:#164538}
+.kids-page .kids .team-mark{width:clamp(43px,6.5vw,68px);height:auto;display:block;border-radius:14px}
+.kids-page .kids .team-id{display:grid;gap:.12rem;line-height:1.26}
+.kids-page .kids .team-id span{font-size:.86rem;font-weight:750}
+.kids-page .kids .team-id span:first-child{font-size:.69rem;text-transform:uppercase;letter-spacing:.09em}
+.kids-page .kids .team-id strong{font-size:clamp(1.48rem,3.6vw,2.55rem);letter-spacing:-.035em;line-height:1.12}
 .kids-page .kids .social-copy .btn{margin-top:.9rem;max-width:100%;white-space:normal}
 .kids-page .kids .social-ideas{list-style:none;display:grid;gap:8px;padding:0;margin:0;min-width:0}
 .kids-page .kids .social-ideas li{background:#e8efe5;border:1px solid #d8e4d7;border-radius:16px;padding:.7rem .75rem;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.65rem;align-items:start}
@@ -123,10 +131,10 @@ export default function KidsHomePage() {
             <a href="#contenido">
               <img
                 className="logo"
-                src="/kids-media/logo.webp"
+                src="/kids-media/marca-kids.webp"
                 alt="Rehabilítame Kids"
-                width="579"
-                height="78"
+                width="620"
+                height="112"
               />
             </a>
             <nav className="wide" aria-label="Navegación principal">
@@ -255,16 +263,19 @@ export default function KidsHomePage() {
               </div>
               <figure className="team-feature">
                 <img
-                  src="/kids-media/equipo-carrusel.webp"
-                  width="936"
-                  height="643"
+                  src="/kids-media/equipo-portada.webp"
+                  width="1086"
+                  height="950"
                   alt="Franco y Bárbara, equipo de Rehabilítame Kids"
                   fetchPriority="high"
                 />
                 <figcaption>
-                  <span>Conoce al equipo</span>
-                  <strong>Franco y Bárbara</strong>
-                  <span>Kinesiología y fonoaudiología infantil</span>
+                  <img className="team-mark" src="/kids-media/icono-kids.png" alt="" width="192" height="192" />
+                  <div className="team-id">
+                    <span>Conoce al equipo</span>
+                    <strong>Franco y Bárbara</strong>
+                    <span>Kinesiología y fonoaudiología infantil</span>
+                  </div>
                 </figcaption>
               </figure>
             </div>
@@ -667,10 +678,10 @@ export default function KidsHomePage() {
             <a href="#contenido">
               <img
                 className="logo"
-                src="/kids-media/logo.webp"
+                src="/kids-media/marca-kids.webp"
                 alt="Rehabilítame Kids"
-                width="579"
-                height="78"
+                width="620"
+                height="112"
               />
             </a>
             <div>
@@ -692,4 +703,5 @@ export default function KidsHomePage() {
     </div>
   );
 }
+
 
