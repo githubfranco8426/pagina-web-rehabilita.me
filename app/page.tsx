@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Atención temprana en Iquique | Rehabilítame Kids",
+  title: "Estimulación temprana en Iquique | Rehabilítame Kids",
   description:
-    "Atención temprana, estimulación temprana y fonoaudiología infantil en Iquique. Agenda una evaluación en consulta o solicita atención a domicilio en Iquique y Alto Hospicio.",
+    "Estimulación temprana de 0 a 3 años, kinesiología y fonoaudiología infantil en Iquique. Consulta por una primera evaluación o atención a domicilio.",
   alternates: {
     canonical: "/",
   },
@@ -11,9 +11,9 @@ export const metadata: Metadata = {
     icon: "/kids-media/logo.webp",
   },
   openGraph: {
-    title: "Atención temprana en Iquique | Rehabilítame Kids",
+    title: "Estimulación temprana en Iquique | Rehabilítame Kids",
     description:
-      "Atención temprana, estimulación temprana y fonoaudiología infantil en Iquique. Agenda una evaluación en consulta o solicita atención a domicilio en Iquique y Alto Hospicio.",
+      "Estimulación temprana de 0 a 3 años, kinesiología y fonoaudiología infantil en Iquique. Consulta por una primera evaluación o atención a domicilio.",
     locale: "es_CL",
     siteName: "Rehabilítame Kids",
     type: "website",
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Atención temprana en Iquique | Rehabilítame Kids",
+    title: "Estimulación temprana en Iquique | Rehabilítame Kids",
     description:
-      "Atención temprana, estimulación temprana y fonoaudiología infantil en Iquique. Agenda una evaluación en consulta o solicita atención a domicilio en Iquique y Alto Hospicio.",
+      "Estimulación temprana de 0 a 3 años, kinesiología y fonoaudiología infantil en Iquique. Consulta por una primera evaluación o atención a domicilio.",
     images: ["/kids-media/hero.webp"],
   },
 };
@@ -43,7 +43,7 @@ const structuredData = {
   telephone: "+56937381137",
   areaServed: ["Iquique", "Alto Hospicio"],
   description:
-    "Atención temprana, estimulación temprana y fonoaudiología infantil en Iquique. Agenda una evaluación en consulta o solicita atención a domicilio en Iquique y Alto Hospicio.",
+    "Estimulación temprana de 0 a 3 años, kinesiología y fonoaudiología infantil en Iquique. Consulta por una primera evaluación o atención a domicilio.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "José Francisco Vergara 3391, oficina 202",
@@ -56,6 +56,22 @@ export default function KidsHomePage() {
   return (
     <div className="kids-page">
       <link rel="stylesheet" href="/kids-media/home.css" />
+      <style>{`.kids-page .kids .booking{scroll-margin-top:1.2rem;padding-bottom:clamp(28px,3vw,50px)}
+.kids-page .kids .booking-intro{margin-top:.8rem;max-width:64ch}
+.kids-page .kids .booking-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+.kids-page .kids .booking-grid .card{display:flex;flex-direction:column;align-items:flex-start;padding:1.15rem;gap:.65rem;border:1px solid var(--line);border-radius:22px}
+.kids-page .kids .booking-grid .card p{margin:0 0 .35rem}
+.kids-page .kids .booking-grid .card .btn{margin-top:auto;max-width:100%;white-space:normal}
+.kids-page .kids .booking-help{background:#f7f4eb}
+.kids-page .kids .booking-note{font-size:.95rem;margin-top:1rem;color:#49605a}
+.kids-page .kids .wide .adults-link,.kids-page .kids .mobile-nav .adults-link{font-weight:850;color:#176451}
+.kids-page .kids .mobile-book{display:none}
+@media(min-width:720px){.kids-page .kids .booking-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:719px){
+ .kids-page .kids .mobile-book{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;position:fixed;inset:auto 0 0;z-index:6;background:#fffefa;border-top:1px solid #d8dfd5;padding:.5rem 4.5% calc(.5rem + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px #133c3412}
+ .kids-page .kids .mobile-book .btn{padding:8px;min-width:0;min-height:46px}
+ .kids-page .kids .foot{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}`}</style>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -82,10 +98,11 @@ export default function KidsHomePage() {
               <a href="#primera-sesion">Primera sesión</a>
               <a href="#equipo">Equipo</a>
               <a href="#preguntas">Preguntas</a>
+              <a className="adults-link" href="/adultos">Adultos</a>
             </nav>
             <a
               className="book-small"
-              href="https://app-centro-rehabilitame.vercel.app/reservar?modo=especialidad&amp;modalidad=consulta"
+              href="#agendar"
             >
               <svg
                 className="ki"
@@ -122,6 +139,7 @@ export default function KidsHomePage() {
                 <a href="#primera-sesion">Primera sesión</a>
                 <a href="#equipo">Equipo</a>
                 <a href="#preguntas">Preguntas</a>
+              <a className="adults-link" href="/adultos">Adultos</a>
               </nav>
             </details>
           </div>
@@ -144,20 +162,18 @@ export default function KidsHomePage() {
                     <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"></path>
                     <circle cx="12" cy="10" r="2.5"></circle>
                   </svg>{" "}
-                  Iquique y Alto Hospicio
+                  De 0 a 3 años · Iquique
                 </div>
                 <h1>
-                  <em>Atención temprana</em> y acompañamiento integral para el
-                  desarrollo de tu hijo en Iquique
+                  <em>Estimulación temprana</em> en Iquique
                 </h1>
                 <p>
-                  Potenciamos sus hitos motores, comunicativos y sensoriales a
-                  través del juego, junto a tu familia, desde sus primeros años.
+                  Acompañamos cómo tu hijo se mueve, juega y se comunica. En la primera evaluación escuchamos tus dudas y vemos contigo por dónde empezar.
                 </p>
                 <div className="actions">
                   <a
                     className="btn primary"
-                    href="https://app-centro-rehabilitame.vercel.app/reservar?modo=especialidad&amp;modalidad=consulta"
+                    href="#agendar"
                   >
                     <svg
                       className="ki"
@@ -232,6 +248,29 @@ export default function KidsHomePage() {
               </div>
             </div>
           </section>
+          <section className="booking section wrap" id="agendar" aria-labelledby="agendar-titulo">
+            <p className="eyebrow">Primera evaluación</p>
+            <h2 id="agendar-titulo">¿Qué te gustaría consultar?</h2>
+            <p className="booking-intro">Elige una evaluación para ver los horarios y valores vigentes. Si no sabes qué atención corresponde, te orientamos por WhatsApp.</p>
+            <div className="booking-grid">
+              <article className="card tone-0">
+                <h3>Movimiento</h3>
+                <p>Para dudas sobre cómo tu hijo se mueve y explora.</p>
+                <a className="btn outline" href="https://app-centro-rehabilitame.vercel.app/reservar/0d13e499-27be-49b5-8786-237592a433a7">Horarios de kinesiología</a>
+              </article>
+              <article className="card tone-2">
+                <h3>Comunicación</h3>
+                <p>Para dudas sobre sus gestos, lenguaje o habla.</p>
+                <a className="btn outline" href="https://app-centro-rehabilitame.vercel.app/reservar/92d37056-16d5-4ca1-925e-b8c795e1be23">Horarios de fonoaudiología</a>
+              </article>
+              <article className="card booking-help">
+                <h3>No sé por dónde partir</h3>
+                <p>Pregúntanos por la primera visita, atención a domicilio o kinesiología respiratoria infantil.</p>
+                <a className="btn primary" href="https://wa.me/56937381137?text=Hola%2C%20quisiera%20orientaci%C3%B3n%20sobre%20una%20primera%20evaluaci%C3%B3n%20infantil.">Consultar por WhatsApp</a>
+              </article>
+            </div>
+            <p className="booking-note">Consulta en José Francisco Vergara 3391, oficina 202, Iquique. Domicilios en Iquique y Alto Hospicio, previa coordinación.</p>
+          </section>
           <section className="section wrap" id="acompanamiento">
             <div className="secthead">
               <div>
@@ -261,7 +300,7 @@ export default function KidsHomePage() {
                   </svg>
                 </div>
                 <span className="tag">Movimiento</span>
-                <h3>Estimulación y neurorehabilitación motora</h3>
+                <h3>Movimiento y desarrollo motor</h3>
                 <p>
                   Observamos cómo sostiene la cabeza, se sienta, gatea y da sus
                   primeros pasos. Evaluamos el tono muscular y seguimos sus
@@ -356,7 +395,7 @@ export default function KidsHomePage() {
                 </p>
                 <a
                   className="btn primary"
-                  href="https://app-centro-rehabilitame.vercel.app/reservar?modo=especialidad&amp;modalidad=consulta"
+                  href="#agendar"
                 >
                   <svg
                     className="ki"
@@ -376,7 +415,7 @@ export default function KidsHomePage() {
               </div>
               <ol className="process">
                 <li>
-                  <h3>Evaluación diagnóstica integral</h3>
+                  <h3>Escuchamos y observamos</h3>
                   <p>
                     Escuchamos tu historia y observamos a tu hijo en el juego y
                     el movimiento. Según sus necesidades, coordinamos la mirada
@@ -476,7 +515,7 @@ export default function KidsHomePage() {
                   <address>
                     José Francisco Vergara 3391, oficina 202, Iquique.
                   </address>
-                  <a href="https://app-centro-rehabilitame.vercel.app/reservar?modo=especialidad&amp;modalidad=consulta">
+                  <a href="#agendar">
                     Ver horarios y agendar en consulta
                   </a>
                 </article>
@@ -598,7 +637,7 @@ export default function KidsHomePage() {
             </a>
             <div>
               <a href="https://rehabilitame.cl/adultos">Atención de adultos</a>
-              <a href="https://www.instagram.com/rehabilitamechile/">
+              <a href="https://www.instagram.com/rehabilitamekids/">
                 Instagram
               </a>
               <a href="https://rehabilitame.cl/politica-de-privacidad">
@@ -607,28 +646,10 @@ export default function KidsHomePage() {
             </div>
           </div>
         </footer>
-        <a
-          className="float-wa"
-          href="https://wa.me/56937381137?text=Hola%2C%20quisiera%20orientaci%C3%B3n%20sobre%20atenci%C3%B3n%20temprana%20para%20mi%20hijo%20o%20hija."
-          aria-label="Consultar por WhatsApp"
-        >
-          <svg
-            className="ki"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M21 11.8A9 9 0 0 1 7.2 19.5L3 21l1.2-4.5A9 9 0 1 1 21 11.8Z"></path>
-            <path
-              d="M8.2 7.5c-.7 1.2 0 3.4 2 5.5s4.4 3 5.6 2.1l.6-1.1-2.7-1.4-.8.8a7 7 0 0 1-2.7-2.8l.6-.9L9.5 7Z"
-              strokeWidth="1.25"
-            ></path>
-          </svg>
-        </a>
+        <nav className="mobile-book" aria-label="Accesos para agendar">
+          <a className="btn primary" href="#agendar">Agendar</a>
+          <a className="btn outline" href="https://wa.me/56937381137?text=Hola%2C%20quisiera%20orientaci%C3%B3n%20sobre%20una%20primera%20evaluaci%C3%B3n%20infantil.">WhatsApp</a>
+        </nav>
       </div>
     </div>
   );
