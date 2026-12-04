@@ -42,6 +42,7 @@ const instagramUrl = "https://www.instagram.com/rehabilitamekids/";
 const familyVideos = [
   {
     slug: "crecer-en-movimiento",
+    tone: "tone-0",
     title: "Crecer en movimiento",
     duration: "39 segundos",
     takeaway: "Rueden una pelota entre ustedes y dale tiempo para intentar devolverla.",
@@ -54,6 +55,7 @@ const familyVideos = [
   },
   {
     slug: "mira-su-mano",
+    tone: "tone-2",
     title: "Mira su mano",
     duration: "19 segundos",
     takeaway: "Cuando apilen bloques, fíjate en cómo se abre su mano al apoyar cada bloque.",
@@ -100,55 +102,54 @@ export default function KidsHomePage() {
   return (
     <div className="kids-page">
       <link rel="stylesheet" href="/kids-media/home.css" />
-      <style>{`.kids-page .kids .booking{scroll-margin-top:1.2rem;padding-bottom:clamp(28px,3vw,50px)}
-.kids-page .kids .booking-intro{margin-top:.95rem;max-width:64ch}
-.kids-page .kids .launch-offer{isolation:isolate;position:relative;overflow:hidden;display:grid;gap:18px;align-items:center;margin:1.2rem 0 1.4rem;padding:clamp(20px,4vw,42px);border-radius:26px;color:#fff9ed;background:linear-gradient(118deg,#164c42,#216655);border:1px solid #326a5e}
-.kids-page .kids .launch-offer:after{content:"";position:absolute;z-index:-1;pointer-events:none;right:-46px;top:-132px;width:270px;height:270px;border:1px solid #ffffff29;border-radius:50%;box-shadow:0 0 0 28px #ffffff10,0 0 0 60px #ffffff08}
-.kids-page .kids .launch-offer .launch-badge{margin:0 0 .7rem;display:inline-block;width:max-content;max-width:100%;padding:.4rem .72rem;border-radius:99px;background:#edf3db;color:#1a493e;font-size:.75rem;font-weight:800;letter-spacing:.055em;text-transform:uppercase}
-.kids-page .kids .launch-offer .launch-title{margin:0;color:#fff9ed;font-size:clamp(1.36rem,3.5vw,2.25rem);line-height:1.12}
-.kids-page .kids .launch-offer .launch-description{margin:.65rem 0 0;max-width:47ch;color:#eef5e9}
-.kids-page .kids .launch-price{margin:0;display:flex;flex-flow:row wrap;align-items:baseline;gap:.28rem .7rem}
-.kids-page .kids .launch-price strong{display:inline-block;letter-spacing:-.045em;font-size:clamp(2.9rem,8vw,5.2rem);line-height:.95;color:#fffbe8}
-.kids-page .kids .launch-price span{color:#eef5e9;font-weight:750;white-space:nowrap}
-@media(min-width:720px){.kids-page .kids .launch-offer{grid-template-columns:minmax(0,1fr) auto;gap:34px}.kids-page .kids .launch-price{display:grid;justify-items:end;gap:.42rem}}
-.kids-page .kids .booking-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
-.kids-page .kids .booking-grid .card{display:flex;flex-direction:column;align-items:flex-start;padding:1.15rem;gap:.65rem;border:1px solid var(--line);border-radius:22px}
-.kids-page .kids .booking-grid .card p{margin:0 0 .35rem}
+      <style>{`.kids-page .kids .booking{scroll-margin-top:16px;padding-bottom:clamp(32px,4vw,56px)}
+.kids-page .kids .booking-intro{margin-top:16px;max-width:64ch;color:var(--ink-2)}
+.kids-page .kids .launch-offer{position:relative;display:grid;gap:16px;align-items:center;margin:24px 0;padding:clamp(24px,4vw,40px);border-radius:28px;color:#fff;background:var(--green)}
+.kids-page .kids .launch-offer .launch-badge{margin:0 0 12px;display:inline-block;width:max-content;max-width:100%;padding:4px 12px;border-radius:999px;background:var(--dev-block);color:#3d2e06;font-size:.9rem;font-weight:800}
+.kids-page .kids .launch-offer .launch-title{margin:0;color:#fff;font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.kids-page .kids .launch-offer .launch-description{margin:8px 0 0;max-width:47ch;color:#dcece3}
+.kids-page .kids .launch-price{margin:0;display:flex;flex-flow:row wrap;align-items:baseline;gap:4px 12px}
+.kids-page .kids .launch-price strong{display:inline-block;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;font-size:clamp(3rem,8vw,5rem);line-height:1;color:#fff}
+.kids-page .kids .launch-price span{color:#dcece3;font-weight:700;white-space:nowrap}
+@media(min-width:720px){.kids-page .kids .launch-offer{grid-template-columns:minmax(0,1fr) auto;gap:32px}.kids-page .kids .launch-price{display:grid;justify-items:end;gap:8px}}
+.kids-page .kids .booking-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+.kids-page .kids .booking-grid .card{display:flex;flex-direction:column;align-items:flex-start;padding:24px;gap:8px}
+.kids-page .kids .booking-grid .card p{margin:0 0 4px}
 .kids-page .kids .booking-grid .card .btn{margin-top:auto;max-width:100%;white-space:normal}
-.kids-page .kids .booking-help{background:#f7f4eb}
-.kids-page .kids .booking-note{font-size:.95rem;margin-top:1rem;color:#49605a}
-.kids-page .kids .wide .adults-link,.kids-page .kids .mobile-nav .adults-link{font-weight:850;color:#176451}
+.kids-page .kids .booking-help{background:var(--cream);border-color:transparent}
+.kids-page .kids .booking-note{font-size:.95rem;margin-top:16px;color:var(--ink-3)}
+.kids-page .kids .wide .adults-link,.kids-page .kids .mobile-nav .adults-link{font-weight:800;color:var(--green)}
 .kids-page .kids .mobile-book{display:none}
-.kids-page .kids .social-inline{display:inline-flex;align-items:center;gap:.45rem;margin-top:.85rem;min-height:40px;font-size:.94rem;font-weight:800}
+.kids-page .kids .social-inline{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:40px;font-size:.95rem;font-weight:700}
 .kids-page .kids .social-inline .ki,.kids-page .kids .social-copy .eyebrow .ki{width:18px;height:18px}
-.kids-page .kids .booking-grid .booking-meta{font-weight:850;color:#185c4c;font-size:.93rem;margin-top:auto}
-.kids-page .kids .booking-grid .booking-meta + .btn{margin-top:0}
-.kids-page .kids .social-panel{display:grid;gap:clamp(16px,3vw,40px);align-items:center;border:1px solid #d8dfd5;border-radius:28px;background:#f4f7ef;padding:clamp(18px,4vw,44px)}
-.kids-page .kids .social-copy h2{margin:.45rem 0 .6rem}
-.kids-page .kids .social-copy>p:not(.eyebrow){max-width:54ch}
-.kids-page .kids .bar .logo,.kids-page .kids .foot .logo{width:clamp(168px,21vw,247px)}
-.kids-page .kids .team-feature{margin:0;min-width:0;padding:clamp(8px,1vw,12px);background:#fffefa;border:1px solid #d6e0d4;border-radius:clamp(19px,3vw,31px);box-shadow:0 14px 34px #24473c1a}
-.kids-page .kids .team-feature>img{width:100%;height:auto;display:block;border-radius:clamp(13px,2vw,22px);aspect-ratio:1.31;object-fit:cover;object-position:center 36%}
-.kids-page .kids .team-feature figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(9px,1.8vw,19px);padding:clamp(11px,1.6vw,17px) .35rem .3rem;color:#164538}
-.kids-page .kids .team-mark{width:clamp(43px,6.5vw,68px);height:auto;display:block;border-radius:14px}
-.kids-page .kids .team-id{display:grid;gap:.12rem;line-height:1.26}
-.kids-page .kids .team-id span{font-size:.86rem;font-weight:750}
-.kids-page .kids .team-id span:first-child{font-size:.69rem;text-transform:uppercase;letter-spacing:.09em}
-.kids-page .kids .team-id strong{font-size:clamp(1.48rem,3.6vw,2.55rem);letter-spacing:-.035em;line-height:1.12}
-.kids-page .kids .social-copy .btn{margin-top:.9rem;max-width:100%;white-space:normal}
-.kids-page .kids .social-ideas{list-style:none;display:grid;gap:8px;padding:0;margin:0;min-width:0}
-.kids-page .kids .social-ideas li{background:#e8efe5;border:1px solid #d8e4d7;border-radius:16px;padding:.7rem .75rem;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.65rem;align-items:start}
-.kids-page .kids .social-ideas li:nth-child(2){background:#f6edda;border-color:#eee1c3}
-.kids-page .kids .social-ideas li:nth-child(3){background:#eeeaf4;border-color:#e3dcec}
-.kids-page .kids .social-ideas li>span{display:grid;place-items:center;border-radius:50%;width:2rem;aspect-ratio:1;background:#1f5d4d;color:#fff;font-size:.75rem;font-weight:900}
-.kids-page .kids .social-ideas h3{font-size:1rem;line-height:1.25;text-wrap:initial;color:#204638}
-.kids-page .kids .social-ideas p{font-size:.9rem;line-height:1.38;margin-top:.14rem}
+.kids-page .kids .booking-grid .booking-meta{font-weight:800;color:var(--tc,var(--ink));font-size:.95rem;font-variant-numeric:tabular-nums;margin-top:auto}
+.kids-page .kids .booking-grid .booking-meta + .btn{margin-top:8px}
+.kids-page .kids .social-panel{display:grid;gap:clamp(24px,4vw,48px);align-items:center;border-radius:32px;background:var(--cream);padding:clamp(24px,4vw,48px)}
+.kids-page .kids .social-copy h2{margin:8px 0 12px}
+.kids-page .kids .social-copy>p:not(.eyebrow){max-width:54ch;color:var(--ink-2)}
+.kids-page .kids .social-copy .eyebrow::before{display:none}
+.kids-page .kids .bar .logo,.kids-page .kids .foot .logo{width:clamp(168px,21vw,248px)}
+.kids-page .kids .team-feature .photo{padding:12px;background:var(--card);border-radius:32px;box-shadow:0 16px 40px rgba(35,58,53,.12)}
+.kids-page .kids .team-feature .photo>img{width:100%;height:auto;display:block;border-radius:22px;aspect-ratio:1.24;object-fit:cover;object-position:center 36%}
+.kids-page .kids .team-feature figcaption{display:grid;gap:2px;padding:16px 8px 4px;line-height:1.3}
+.kids-page .kids .team-id strong{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.kids-page .kids .team-id span{font-size:.95rem;font-weight:600;color:var(--ink-2)}
+.kids-page .kids .team-id{display:grid;gap:2px}
+.kids-page .kids .social-copy .btn{margin-top:16px;max-width:100%;white-space:normal}
+.kids-page .kids .social-ideas{list-style:none;display:grid;gap:12px;padding:0;margin:0;min-width:0}
+.kids-page .kids .social-ideas li{border-radius:20px;padding:16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start;background:var(--move-bg)}
+.kids-page .kids .social-ideas li:nth-child(2){background:var(--talk-bg)}
+.kids-page .kids .social-ideas li:nth-child(3){background:var(--dev-bg)}
+.kids-page .kids .social-ideas li>span{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--move-block);color:rgba(35,58,53,.85);font-size:.95rem;font-weight:800;font-variant-numeric:tabular-nums;transform:rotate(-4deg);box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),inset 0 2px 0 rgba(255,255,255,.45)}
+.kids-page .kids .social-ideas li:nth-child(2)>span{background:var(--talk-block);transform:rotate(3deg)}
+.kids-page .kids .social-ideas li:nth-child(3)>span{background:var(--dev-block);transform:rotate(-2deg)}
+.kids-page .kids .social-ideas h3{font-size:1.05rem;line-height:1.3;text-wrap:initial;color:var(--ink)}
+.kids-page .kids .social-ideas p{font-size:.95rem;line-height:1.45;margin-top:4px;color:var(--ink-2)}
 @media(min-width:760px){.kids-page .kids .social-panel{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}}
-@media(min-width:900px){.kids-page .kids .wide{gap:clamp(12px,1.65vw,26px)}}
-@media(min-width:720px){.kids-page .kids .booking-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:720px){.kids-page .kids .booking-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:719px){
- .kids-page .kids .mobile-book{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;position:fixed;inset:auto 0 0;z-index:6;background:#fffefa;border-top:1px solid #d8dfd5;padding:.5rem 4.5% calc(.5rem + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px #133c3412}
- .kids-page .kids .mobile-book .btn{padding:8px;min-width:0;min-height:46px}
+ .kids-page .kids .mobile-book{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding:8px 4.5% calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(35,58,53,.08)}
+ .kids-page .kids .mobile-book .btn{padding:8px;min-width:0;min-height:44px}
  .kids-page .kids .foot{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 }`}</style>
       <script
@@ -297,17 +298,22 @@ export default function KidsHomePage() {
                 <a className="social-inline" href={instagramUrl}><InstagramIcon /> @rehabilitamekids</a>
               </div>
               <figure className="team-feature">
-                <img
-                  src="/kids-media/equipo-portada.webp"
-                  width="1086"
-                  height="950"
-                  alt="Franco y Bárbara, equipo de Rehabilítame Kids"
-                  fetchPriority="high"
-                />
+                <div className="photo">
+                  <img
+                    src="/kids-media/equipo-portada.webp"
+                    width="1086"
+                    height="950"
+                    alt="Franco y Bárbara, equipo de Rehabilítame Kids"
+                    fetchPriority="high"
+                  />
+                </div>
+                <div className="play-blocks" aria-hidden="true">
+                  <span className="block dev"><svg className="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="4" width="15" height="18" rx="3"></rect><path d="M9 4V2h7v3H9m0 8 2 2 5-5"></path></svg></span>
+                  <span className="block move"><svg className="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="m3 20 6-6 4 2 8-9M15 7h6v6"></path><circle cx="6.5" cy="7" r="3"></circle></svg></span>
+                  <span className="block talk"><svg className="ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-6l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"></path><path d="M21 8v9h-3v4l-5-4"></path></svg></span>
+                </div>
                 <figcaption>
-                  <img className="team-mark" src="/kids-media/icono-kids.png" alt="" width="192" height="192" />
                   <div className="team-id">
-                    <span>Conoce al equipo</span>
                     <strong>Franco y Bárbara</strong>
                     <span>Kinesiología y fonoaudiología infantil</span>
                   </div>
@@ -334,7 +340,7 @@ export default function KidsHomePage() {
                 <p className="booking-meta">30 min · $30.000</p>
                 <a className="btn outline" href="https://app-centro-rehabilitame.vercel.app/reservar/a1fb313e-8d87-4757-b686-744755e67b50">Horarios de kinesiología</a>
               </article>
-              <article className="card tone-2">
+              <article className="card tone-1">
                 <h3>Evaluación fonoaudiológica infantil</h3>
                 <p>Para dudas sobre sus gestos, lenguaje o habla.</p>
                 <p className="booking-meta">30 min · $30.000</p>
@@ -464,7 +470,7 @@ export default function KidsHomePage() {
             <div className="wrap two">
               <div>
                 <p className="eyebrow">La primera sesión</p>
-                <h2>Un espacio para entender lo que te preocupa.</h2>
+                <h2>Un espacio para entender lo que te preocupa</h2>
                 <p>
                   La evaluación inicial permite conocer a tu hijo y acordar por
                   dónde empezar. En las sesiones de seguimiento practicamos lo
@@ -590,7 +596,7 @@ export default function KidsHomePage() {
                     practicar juntos.
                   </p>
                   <address>
-                    José Francisco Vergara 3391, oficina 202, Iquique.
+                    José Francisco Vergara 3391, oficina 202, Iquique
                   </address>
                   <a href="#agendar">
                     Ver horarios y agendar en consulta
@@ -615,7 +621,7 @@ export default function KidsHomePage() {
                     y trabajamos con los objetos y rutinas de tu hogar.
                   </p>
                   <address>
-                    Cobertura en Iquique y Alto Hospicio, previa coordinación.
+                    Cobertura en Iquique y Alto Hospicio, previa coordinación
                   </address>
                   <a href="https://app-centro-rehabilitame.vercel.app/solicitar-evaluacion">
                     Solicitar evaluación a domicilio
@@ -644,7 +650,7 @@ export default function KidsHomePage() {
                 const media = `/kids-media/videos/${video.slug}`;
 
                 return (
-                  <article className="family-video" key={video.slug}>
+                  <article className={`family-video ${video.tone}`} key={video.slug}>
                     <h3 id={`video-${video.slug}`}>{video.title}</h3>
                     <p className="family-video-duration">{video.duration}</p>
                     <video
