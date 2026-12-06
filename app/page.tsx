@@ -92,7 +92,7 @@ const structuredData = {
     "Estimulación temprana de 0 a 3 años, kinesiología y fonoaudiología infantil en Iquique. Consulta por una primera evaluación o atención a domicilio.",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "José Francisco Vergara 3391, oficina 202",
+    streetAddress: "Av. 4 Sur 2621",
     addressLocality: "Iquique",
     addressCountry: "CL",
   },
@@ -352,7 +352,7 @@ export default function KidsHomePage() {
                 <a className="btn primary" href="https://wa.me/56937381137?text=Hola%2C%20quisiera%20orientaci%C3%B3n%20sobre%20una%20primera%20evaluaci%C3%B3n%20infantil.">Consultar por WhatsApp</a>
               </article>
             </div>
-            <p className="booking-note">Consulta en José Francisco Vergara 3391, oficina 202, Iquique. Domicilios en Iquique y Alto Hospicio, previa coordinación.</p>
+            <p className="booking-note">Consulta en Av. 4 Sur 2621, Iquique. Domicilios en Iquique y Alto Hospicio, previa coordinación.</p>
           </section>
           <section className="section wrap" id="acompanamiento">
             <div className="secthead">
@@ -596,7 +596,7 @@ export default function KidsHomePage() {
                     practicar juntos.
                   </p>
                   <address>
-                    José Francisco Vergara 3391, oficina 202, Iquique
+                    Av. 4 Sur 2621, Iquique
                   </address>
                   <a href="#agendar">
                     Ver horarios y agendar en consulta
